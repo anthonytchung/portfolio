@@ -16,7 +16,7 @@ export type ProjectItem = {
 
 export const resume = {
   name: "Anthony Chung",
-  tagline: "Computer Science + Learning Sciences student building high-performance products.",
+  tagline: "Computer Science and Learning Sciences student building fast, thoughtful products.",
   location: "Evanston, IL",
   email: "anthonytnchung@gmail.com",
   phone: "(240) 406-3993",
@@ -41,13 +41,13 @@ export const resume = {
   },
   experience: [
     {
-      org: "Le Alfre",
-      role: "Website and Operations Intern",
+      org: "Le Alfré",
+      role: "Website & Operations Intern",
       location: "New York, NY (Remote)",
       dates: "Jun 2025 - Oct 2025",
       bullets: [
-        "Improved Product Detail Page to Add-to-Cart conversion by 12 percent in two weeks by reducing mobile checkout friction.",
-        "Implemented Shopify Liquid and JavaScript components including accessible variant controls, model-info overlays, and reservation calendar integrations."
+        "Increased Product Detail Page (PDP) to Add-to-Cart conversion rate by 12% over two weeks by reducing mobile friction and product checkout flow with larger tap targets and a simplified PDP layout.",
+        "Implemented custom Shopify Liquid/JavaScript components, including accessible variant/size buttons, a model-info overlay, and a reservation calendar for in-store appointments."
       ]
     },
     {
@@ -56,9 +56,9 @@ export const resume = {
       location: "Evanston, IL",
       dates: "Nov 2024 - Jul 2025",
       bullets: [
-        "Launched a mobile-first React plus Vite website with client-side routing and CI/CD using GitHub Pages and Actions.",
-        "Reached 100/100 Lighthouse audits and improved LCP from 7.4s to 0.40s using preload, media prioritization, code splitting, and image optimization.",
-        "Built a headless CMS publishing workflow so administrators could update events and profiles without developer support."
+        "Launched a mobile-first React + Vite site with client-side routing and automated CI/CD using GitHub Pages and Actions.",
+        "Achieved 100/100 Lighthouse audits and cut LCP from 7.4s to 0.40s through critical media prioritization, preconnect/preload, JavaScript code splitting, and aggressive image optimization.",
+        "Created a headless CMS workflow that allows site administrators to instantly update banners, profiles, and events without developer involvement."
       ]
     },
     {
@@ -67,19 +67,19 @@ export const resume = {
       location: "Chicago, IL",
       dates: "Jan 2025 - Mar 2025",
       bullets: [
-        "Built a Next.js plus Prisma wage management app with role-based access and optimistic UI patterns.",
-        "Developed an async Python ETL prototype for Department of Labor wage datasets, validating schemas across 100K plus files."
+        "Built a Next.js + Prisma wage manager app with role-based access and optimistic UI standardized with shadcn/ui.",
+        "Developed an asynchronous Python Extract-Transform-Load (ETL) pipeline prototype for U.S. Department of Labor prevailing wage data, validating schemas and processing 100K+ files."
       ]
     }
   ] as ExperienceItem[],
   projects: [
     {
       name: "DoFinance",
-      stack: "React, Firebase, Gemini",
+      stack: "React, Firebase (Auth, Functions, Firestore), Gemini",
       dates: "May 2025 - Present",
       bullets: [
-        "Leading engineering for a stock portfolio tracker with AI-assisted holdings insight.",
-        "Automated research workflows with Firebase Cloud Functions that consume quote and news APIs."
+        "Leading technical development of a stock portfolio tracker featuring personalized, AI-assisted holdings insight.",
+        "Automated investment research tools with Firebase Cloud Functions calling real-time quote and news APIs."
       ]
     },
     {
@@ -88,16 +88,24 @@ export const resume = {
       dates: "Apr 2025",
       highlight: "Finalist: Best Use of AI in Education (WildHacks 2025)",
       bullets: [
-        "Created a web app for learning Braille compatible with a custom 6-key keyboard.",
-        "Integrated Gemini through FastAPI for adaptive drills and formative feedback.",
-        "Achieved 100/100 Lighthouse audits, sub-40ms input-to-render performance, and full i18n support."
+        "Created a web application for learning Braille compatible with a custom-engineered 6-key Braille keyboard.",
+        "Integrated Gemini via FastAPI to generate personalized adaptive drills and formative feedback based on user progress.",
+        "Achieved 100/100 Lighthouse audits, sub-40ms input-to-render time in prototype demos, and full i18n support."
       ]
     }
   ] as ProjectItem[],
   skills: {
     languages: ["TypeScript", "JavaScript", "Python", "SQL", "Java", "C/C++", "Liquid"],
     frontend: ["React", "Next.js", "Vite", "Tailwind", "shadcn/ui"],
-    backendCloud: ["Express", "FastAPI", "Flask", "PostgreSQL", "Firebase", "AWS", "Cloudflare"],
+    backendCloud: [
+      "Express",
+      "FastAPI",
+      "Flask",
+      "PostgreSQL",
+      "Firebase",
+      "AWS (DynamoDB, Lambda, S3)",
+      "Cloudflare"
+    ],
     testingTools: ["Git", "Vitest", "Postman", "Figma"]
   },
   additional: {

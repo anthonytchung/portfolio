@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type StartMenuItem = {
   id: string;
@@ -11,6 +11,8 @@ export type StartMenuItem = {
 export type TaskbarButton = {
   id: string;
   label: string;
+  iconPath: string;
+  active: boolean;
 };
 
 type Windows7TaskbarProps = {
@@ -23,10 +25,13 @@ type Windows7TaskbarProps = {
   onTaskButtonClick: (id: string) => void;
   clock: Date;
   profileName: string;
-  profileRole: string;
+  muted: boolean;
+  onToggleMuted: () => void;
+  onShowDesktop: () => void;
+  onRestart: () => void;
 };
 
-const rightPaneShortcuts = ["Documents", "Pictures", "Music", "Computer", "Control Panel", "Help and Support"];
+const rightPaneShortcuts = ["Documents", "Pictures", "Music", "Games", "Computer", "Control Panel", "Devices and Printers", "Default Programs", "Help and Support"];
 
 export function Windows7Taskbar({
   startOpen,
@@ -38,100 +43,104 @@ export function Windows7Taskbar({
   onTaskButtonClick,
   clock,
   profileName,
-  profileRole
+  muted,
+  onToggleMuted,
+  onShowDesktop,
+  onRestart
 }: Windows7TaskbarProps) {
   const startMenuRef = useRef<HTMLDivElement>(null);
+  const [powerMenuOpen, setPowerMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (startMenuRef.current && !startMenuRef.current.contains(event.target as Node)) {
         onCloseStart();
+        setPowerMenuOpen(false);
       }
     };
-    if (startOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    if (startOpen) document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [startOpen, onCloseStart]);
 
   return (
-    <footer className="taskbar">
+    <footer className="taskbar" aria-label="Windows taskbar">
       <div className="taskbar-start-shell" ref={startMenuRef}>
-        <button className="start-btn" type="button" onClick={onToggleStart}>
-          <img src="/icons/win7start.png" alt="" aria-hidden className="start-btn-icon" />
-          <span>Start</span>
+        <button className={`start-orb ${startOpen ? "open" : ""}`} type="button" onClick={onToggleStart} aria-label="Start">
+          <img src="/icons/win7start.png" alt="" aria-hidden />
         </button>
+
         {startOpen && (
-          <div className="start-menu start-menu-win7">
+          <div className="start-menu" role="dialog" aria-label="Start menu">
             <div className="start-menu-left">
-              {startItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="start-link"
-                  onClick={() => {
-                    onStartItemClick(item.id);
-                    onCloseStart();
-                  }}
-                >
-                  <img src={item.iconPath} alt="" aria-hidden />
-                  <span>{item.label}</span>
-                </button>
-              ))}
-              <a className="start-link" href="/Anthony_Chung_Resume_2026.pdf" download onClick={onCloseStart}>
-                <img src="/win7_icons/17.ico" alt="" aria-hidden />
-                <span>Download Resume</span>
-              </a>
-              <div className="start-search-box">
-                <input type="text" placeholder="Search programs and files" readOnly />
-              </div>
-            </div>
-            <div className="start-menu-right">
-              <div className="start-profile">
-                <div className="start-profile-avatar">
-                  <img src="/win7pfp-border.png" alt="" aria-hidden className="start-profile-border" />
-                  <img src="/win7accountpfp/user.bmp" alt={`${profileName} avatar`} className="start-profile-photo" />
-                </div>
-                <div>
-                  <p className="start-profile-name">{profileName}</p>
-                  <p className="start-profile-role">{profileRole}</p>
-                </div>
-              </div>
-              <div className="start-side-links">
-                {rightPaneShortcuts.map((item) => (
-                  <button key={item} type="button" className="start-side-link">
-                    {item}
+              <div className="start-programs">
+                {startItems.map((item) => (
+                  <button key={item.id} type="button" className="start-link" onClick={() => onStartItemClick(item.id)}>
+                    <img src={item.iconPath} alt="" aria-hidden />
+                    <span>{item.label}</span>
                   </button>
                 ))}
               </div>
-              <button type="button" className="start-shutdown">
-                Shut down
-              </button>
+              <button type="button" className="all-programs">All Programs <span>▶</span></button>
+              <div className="start-search-box"><input type="search" placeholder="Search programs and files" aria-label="Search programs and files" /></div>
+            </div>
+
+            <div className="start-menu-right">
+              <div className="start-profile-avatar">
+                <img src="/win7pfp-border.png" alt="" aria-hidden className="start-profile-border" />
+                <img src="/win7accountpfp/user.bmp" alt="Generic Windows user tile" className="start-profile-photo" />
+              </div>
+              <button type="button" className="start-profile-name" onClick={() => onStartItemClick("explorer")}>{profileName}</button>
+              <div className="start-side-links">
+                {rightPaneShortcuts.map((item) => <button key={item} type="button">{item}</button>)}
+              </div>
+              <div className="start-power">
+                <button type="button" className="shutdown-main" onClick={onRestart}>Shut down</button>
+                <button type="button" className="shutdown-arrow" aria-label="More shutdown options" onClick={() => setPowerMenuOpen((open) => !open)}>▸</button>
+                {powerMenuOpen && (
+                  <div className="power-menu">
+                    <button type="button" onClick={onCloseStart}>Switch user</button>
+                    <button type="button" onClick={onCloseStart}>Log off</button>
+                    <button type="button" onClick={onRestart}>Restart</button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}
       </div>
 
-      <div className="taskbar-windows">
-        {taskButtons.map((item) => (
-          <button key={item.id} className="task-button" type="button" onClick={() => onTaskButtonClick(item.id)}>
-            {item.label}
-          </button>
-        ))}
+      <div className="taskbar-programs">
+        <div className="pinned-programs" aria-label="Pinned programs">
+          <button type="button" aria-label="Windows Explorer" onClick={() => onStartItemClick("explorer")}><img src="/win7_icons/3.ico" alt="" /></button>
+        </div>
+        <div className="taskbar-windows">
+          {taskButtons.map((item) => (
+            <button
+              key={item.id}
+              className={`task-button ${item.active ? "active" : ""}`}
+              type="button"
+              onClick={() => onTaskButtonClick(item.id)}
+              title={item.label}
+            >
+              <img src={item.iconPath} alt="" aria-hidden />
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="taskbar-tray">
-        <div className="tray-icons">
-          <img src="/win7_icons/95.ico" alt="" aria-hidden />
-          <img src="/win7_icons/1025.ico" alt="" aria-hidden />
+        <button type="button" className="tray-expand" aria-label="Show hidden icons">▴</button>
+        <img src="/win7_icons/95.ico" alt="Network access" title="Network access" />
+        <button type="button" className="volume-button" onClick={onToggleMuted} aria-label={muted ? "Unmute Windows sounds" : "Mute Windows sounds"} title={muted ? "Windows sounds muted" : "Windows sounds on"}>
           <img src="/win7_icons/194.ico" alt="" aria-hidden />
-        </div>
-        <div className="taskbar-clock">
-          <span>{clock.toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span>
+          {muted && <span aria-hidden>×</span>}
+        </button>
+        <div className="taskbar-clock" aria-label={clock.toLocaleString()}>
           <span>{clock.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</span>
+          <span>{clock.toLocaleDateString(undefined, { month: "numeric", day: "numeric", year: "numeric" })}</span>
         </div>
+        <button type="button" className="show-desktop" onClick={onShowDesktop} aria-label="Show desktop" title="Show desktop" />
       </div>
     </footer>
   );

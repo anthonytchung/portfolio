@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Anthony Chung Portfolio Wireframe",
-  description: "Windows 7 style portfolio wireframe built with Next.js and 7.css"
+  title: "Anthony Chung | Portfolio",
+  description: "Anthony Chung's portfolio, presented as a faithful Windows 7 desktop experience."
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -1,6 +1,6 @@
-# Windows 7 Portfolio Wireframe (Next.js + 7.css)
+# Anthony Chung's Windows 7 Portfolio
 
-This repo now contains a first-pass portfolio wireframe built as a Windows 7 desktop experience.
+An interactive portfolio presented as a faithful Windows 7 desktop. The default view opens Anthony's user folder in Windows Explorer so recruiters can scan a concise profile immediately, while every résumé section remains available as a desktop shortcut, Start menu entry, and native-style window.
 
 ## Stack
 
@@ -8,15 +8,16 @@ This repo now contains a first-pass portfolio wireframe built as a Windows 7 des
 - React
 - [7.css](https://khang-nd.github.io/7.css/) for Windows-style UI components
 
-## Features implemented
+## Features
 
-- Desktop icon launcher (double click to open windows)
-- Start menu with quick links
-- Taskbar buttons and live clock
-- Draggable windows on desktop (mobile falls back to stacked panels)
-- Resume data windows: About, Experience, Projects, Skills, Education, Contact
-- Embedded PDF resume preview and download
-- Boot overlay animation for first load
+- Windows 7 desktop, wallpaper, Aero window chrome, Start menu, taskbar, system tray, and live clock
+- Recruiter-first Explorer view with a native preview pane
+- Draggable, resizable, minimizable, maximizable, and taskbar-managed windows
+- Explorer-style Experience and Projects folders
+- Notepad, Control Panel, Windows Contacts, and PDF viewer presentations
+- Responsive single-window behavior on small screens
+- Optional restart and logon sequence
+- Embedded résumé preview and direct PDF download
 
 ## Run locally
 
@@ -27,32 +28,14 @@ npm run dev
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-### Bun (preferred)
-
-```bash
-bun install
-bun run dev
-```
-
-### npm
-
-```bash
-npm install
-npm run dev
-```
-
-## Main files to learn from
+## Main files
 
 - `app/layout.tsx`: Root layout and 7.css import
 - `app/page.tsx`: Home route entry
-- `components/windows7-portfolio-desktop.tsx`: Interactive desktop shell
+- `components/windows7-portfolio-desktop.tsx`: Desktop shell, Explorer views, window state, and portfolio programs
+- `components/windows7-taskbar.tsx`: Start menu, taskbar buttons, tray, and restart controls
 - `data/resume.ts`: Resume-backed content source
-- `app/globals.css`: Visual theme, motion, and responsive behavior
+- `app/globals.css`: Windows 7 fidelity, responsive behavior, and application layouts
 - `public/Anthony_Chung_Resume_2026.pdf`: Resume asset used in the Resume window
 
-## Next ideas
-
-- Add route-based deep links (`/windows/about`, `/windows/projects`) using query params or dynamic segments
-- Add a fake file explorer with project screenshots
-- Add a contact form with API route (`app/api/contact/route.ts`)
-- Replace placeholder icon glyphs with custom Windows-style SVG icons
+Windows is a trademark of Microsoft Corporation. This independent portfolio is not affiliated with or endorsed by Microsoft.

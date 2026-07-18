@@ -1,3 +1,5 @@
+@import url("https://unpkg.com/7.css");
+
 :root {
   --taskbar-height: 40px;
   --selection: rgba(51, 153, 255, 0.34);
@@ -46,7 +48,7 @@ input:focus-visible {
 .desktop-wallpaper {
   position: absolute;
   inset: 0;
-  background: url("/windows-7-background.jpg") center / cover no-repeat;
+  background: url("/windows-7-default.png") center / cover no-repeat;
 }
 
 .desktop-icons {
@@ -597,6 +599,147 @@ input:focus-visible {
 .taskbar-clock:hover { background: rgba(255,255,255,.1); }
 .show-desktop { width: 14px; height: 100%; padding: 0; border-width: 0 0 0 1px; border-left-color: rgba(255,255,255,.52); background: linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,.25)); }
 .show-desktop:hover { background: linear-gradient(90deg, rgba(255,255,255,.22), rgba(255,255,255,.42)); }
+
+/* Neutralize the generic 7.css button skin where Windows uses selectable rows or icon surfaces. */
+button.desktop-icon,
+button.file-row,
+.explorer-sidebar button,
+.record-list button,
+button.start-link,
+button.all-programs,
+button.start-profile-name,
+.start-side-links button,
+.pinned-programs button,
+button.task-button,
+button.tray-expand,
+button.volume-button,
+button.show-desktop {
+  box-shadow: none !important;
+}
+
+button.desktop-icon::before,
+button.desktop-icon::after,
+button.file-row::before,
+button.file-row::after,
+.explorer-sidebar button::before,
+.explorer-sidebar button::after,
+.record-list button::before,
+.record-list button::after,
+button.start-link::before,
+button.start-link::after,
+button.all-programs::before,
+button.all-programs::after,
+button.start-profile-name::before,
+button.start-profile-name::after,
+.start-side-links button::before,
+.start-side-links button::after,
+.pinned-programs button::before,
+.pinned-programs button::after,
+button.task-button::before,
+button.task-button::after,
+button.tray-expand::before,
+button.tray-expand::after,
+button.volume-button::before,
+button.volume-button::after,
+button.show-desktop::before,
+button.show-desktop::after {
+  display: none !important;
+}
+
+button.desktop-icon {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: white !important;
+  text-shadow: 1px 1px 2px #000, 0 0 3px #000 !important;
+}
+
+button.desktop-icon:hover {
+  border-color: var(--selection-border) !important;
+  background: linear-gradient(rgba(148, 207, 255, 0.27), rgba(61, 145, 218, 0.27)) !important;
+}
+
+button.desktop-icon.selected {
+  border-color: var(--selection-border) !important;
+  background: linear-gradient(rgba(93, 181, 255, 0.43), rgba(25, 112, 190, 0.4)) !important;
+}
+
+button.file-row,
+.record-list button {
+  border-color: transparent !important;
+  background: white !important;
+  color: #1e1e1e !important;
+  text-shadow: none !important;
+}
+
+button.file-row:hover,
+.record-list button:hover {
+  border-color: #b7d7ed !important;
+  background: #eaf6fd !important;
+}
+
+button.file-row.selected,
+.record-list button.selected {
+  border-color: #8fc5e8 !important;
+  background: #d9effc !important;
+}
+
+.explorer-sidebar button,
+button.start-link,
+button.all-programs,
+button.start-profile-name,
+.start-side-links button,
+.pinned-programs button,
+button.task-button,
+button.tray-expand,
+button.volume-button,
+button.show-desktop {
+  text-shadow: none;
+}
+
+.explorer-sidebar button {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: #1e1e1e !important;
+}
+
+.explorer-sidebar button:hover {
+  border-color: #c0d7e8 !important;
+  background: #e7f3fb !important;
+}
+
+button.start-link,
+button.all-programs {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: #1e1e1e !important;
+}
+
+button.start-link:hover,
+button.all-programs:hover {
+  border-color: #8dbddc !important;
+  background: linear-gradient(#eaf7ff, #d5ecfa) !important;
+}
+
+button.start-profile-name,
+.start-side-links button {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: white !important;
+  text-shadow: 0 1px 1px #173652 !important;
+}
+
+button.start-profile-name:hover,
+.start-side-links button:hover {
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  background: linear-gradient(rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.06)) !important;
+}
+
+button.tray-expand,
+button.volume-button {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: white !important;
+}
 
 /* Optional boot and logon */
 .boot-screen,

@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- Windows .ico assets need native browser rendering. */
+
 import { useEffect, useRef, useState } from "react";
 
 export type StartMenuItem = {
@@ -23,7 +25,7 @@ type Windows7TaskbarProps = {
   onStartItemClick: (id: string) => void;
   taskButtons: TaskbarButton[];
   onTaskButtonClick: (id: string) => void;
-  clock: Date;
+  clock: Date | null;
   profileName: string;
   muted: boolean;
   onToggleMuted: () => void;
@@ -131,14 +133,14 @@ export function Windows7Taskbar({
 
       <div className="taskbar-tray">
         <button type="button" className="tray-expand" aria-label="Show hidden icons">▴</button>
-        <img src="/win7_icons/95.ico" alt="Network access" title="Network access" />
+        <img src="/win7_icons/179.ico" alt="Network access" title="Network access" />
         <button type="button" className="volume-button" onClick={onToggleMuted} aria-label={muted ? "Unmute Windows sounds" : "Mute Windows sounds"} title={muted ? "Windows sounds muted" : "Windows sounds on"}>
-          <img src="/win7_icons/194.ico" alt="" aria-hidden />
+          <img src="/win7_icons/176.ico" alt="" aria-hidden />
           {muted && <span aria-hidden>×</span>}
         </button>
-        <div className="taskbar-clock" aria-label={clock.toLocaleString()}>
-          <span>{clock.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</span>
-          <span>{clock.toLocaleDateString(undefined, { month: "numeric", day: "numeric", year: "numeric" })}</span>
+        <div className="taskbar-clock" aria-label={clock?.toLocaleString() ?? "System clock"}>
+          <span>{clock?.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) ?? "--:--"}</span>
+          <span>{clock?.toLocaleDateString(undefined, { month: "numeric", day: "numeric", year: "numeric" }) ?? "--/--/----"}</span>
         </div>
         <button type="button" className="show-desktop" onClick={onShowDesktop} aria-label="Show desktop" title="Show desktop" />
       </div>

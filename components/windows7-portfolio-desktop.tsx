@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- Windows .ico assets need native browser rendering. */
+
 import { useEffect, useState } from "react";
 import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { resume } from "@/data/resume";
@@ -31,25 +33,25 @@ type PointerOperation = {
 };
 
 const windowMeta: Record<WindowId, { title: string; width: number; height: number; x: number; y: number; iconPath: string }> = {
-  explorer: { title: "Anthony Chung", width: 900, height: 610, x: 118, y: 46, iconPath: "/win7_icons/3.ico" },
-  about: { title: "About Anthony - Notepad", width: 660, height: 470, x: 210, y: 84, iconPath: "/win7_icons/138.ico" },
-  experience: { title: "Work Experience", width: 820, height: 555, x: 176, y: 66, iconPath: "/win7_icons/38.ico" },
-  projects: { title: "Projects", width: 790, height: 540, x: 232, y: 88, iconPath: "/win7_icons/43.ico" },
-  skills: { title: "Technical Skills", width: 700, height: 500, x: 276, y: 104, iconPath: "/win7_icons/1031.ico" },
-  education: { title: "Education", width: 700, height: 500, x: 250, y: 82, iconPath: "/win7_icons/117.ico" },
-  resume: { title: "Anthony_Chung_Resume_2026.pdf", width: 920, height: 650, x: 138, y: 38, iconPath: "/win7_icons/17.ico" },
-  contact: { title: "Anthony Chung - Windows Contacts", width: 650, height: 470, x: 318, y: 120, iconPath: "/win7_icons/48.ico" }
+  explorer: { title: "Anthony Chung", width: 900, height: 610, x: 118, y: 46, iconPath: "/win7_icons/123.ico" },
+  about: { title: "About Anthony - Notepad", width: 660, height: 470, x: 210, y: 84, iconPath: "/win7_icons/102.ico" },
+  experience: { title: "Work Experience", width: 820, height: 555, x: 176, y: 66, iconPath: "/win7_icons/88.ico" },
+  projects: { title: "Projects", width: 790, height: 540, x: 232, y: 88, iconPath: "/win7_icons/115.ico" },
+  skills: { title: "Technical Skills", width: 700, height: 500, x: 276, y: 104, iconPath: "/win7_icons/68.ico" },
+  education: { title: "Education", width: 700, height: 500, x: 250, y: 82, iconPath: "/win7_icons/77.ico" },
+  resume: { title: "Anthony_Chung_Resume_2026.pdf", width: 920, height: 650, x: 138, y: 38, iconPath: "/win7_icons/90.ico" },
+  contact: { title: "Anthony Chung - Windows Contacts", width: 650, height: 470, x: 318, y: 120, iconPath: "/win7_icons/164.ico" }
 };
 
 const desktopItems: { id: WindowId; label: string; iconPath: string }[] = [
-  { id: "explorer", label: "Anthony Chung", iconPath: "/win7_icons/3.ico" },
-  { id: "about", label: "About Anthony.txt", iconPath: "/win7_icons/138.ico" },
-  { id: "experience", label: "Work Experience", iconPath: "/win7_icons/38.ico" },
-  { id: "projects", label: "Projects", iconPath: "/win7_icons/43.ico" },
-  { id: "skills", label: "Technical Skills", iconPath: "/win7_icons/1031.ico" },
-  { id: "education", label: "Education", iconPath: "/win7_icons/117.ico" },
-  { id: "resume", label: "Resume.pdf", iconPath: "/win7_icons/17.ico" },
-  { id: "contact", label: "Contact Anthony", iconPath: "/win7_icons/48.ico" }
+  { id: "explorer", label: "Anthony Chung", iconPath: "/win7_icons/123.ico" },
+  { id: "about", label: "About Anthony.txt", iconPath: "/win7_icons/102.ico" },
+  { id: "experience", label: "Work Experience", iconPath: "/win7_icons/88.ico" },
+  { id: "projects", label: "Projects", iconPath: "/win7_icons/115.ico" },
+  { id: "skills", label: "Technical Skills", iconPath: "/win7_icons/68.ico" },
+  { id: "education", label: "Education", iconPath: "/win7_icons/77.ico" },
+  { id: "resume", label: "Resume.pdf", iconPath: "/win7_icons/90.ico" },
+  { id: "contact", label: "Contact Anthony", iconPath: "/win7_icons/164.ico" }
 ];
 
 const explorerFiles = desktopItems.filter((item) => item.id !== "explorer").map((item) => ({
@@ -80,7 +82,7 @@ export function Windows7PortfolioDesktop() {
   const [startOpen, setStartOpen] = useState(false);
   const [phase, setPhase] = useState<SessionPhase>("desktop");
   const [pointerOperation, setPointerOperation] = useState<PointerOperation | null>(null);
-  const [clock, setClock] = useState(new Date());
+  const [clock, setClock] = useState<Date | null>(null);
   const [desktopSelection, setDesktopSelection] = useState<WindowId | null>(null);
   const [explorerSelection, setExplorerSelection] = useState<WindowId>("about");
   const [experienceSelection, setExperienceSelection] = useState(0);
@@ -148,6 +150,7 @@ export function Windows7PortfolioDesktop() {
   };
 
   useEffect(() => {
+    setClock(new Date());
     const timer = window.setInterval(() => setClock(new Date()), 1000);
     return () => window.clearInterval(timer);
   }, []);
@@ -360,7 +363,7 @@ function renderWindowBody(id: WindowId, context: WindowBodyContext) {
             dates: item.dates,
             location: item.location,
             bullets: item.bullets,
-            iconPath: "/win7_icons/38.ico"
+            iconPath: "/win7_icons/88.ico"
           }))}
           selection={context.experienceSelection}
           onSelectionChange={context.setExperienceSelection}
@@ -376,7 +379,7 @@ function renderWindowBody(id: WindowId, context: WindowBodyContext) {
             dates: project.dates,
             location: project.highlight ?? "Local project folder",
             bullets: project.bullets,
-            iconPath: "/win7_icons/43.ico"
+            iconPath: "/win7_icons/115.ico"
           }))}
           selection={context.projectSelection}
           onSelectionChange={context.setProjectSelection}
@@ -402,7 +405,7 @@ function ExplorerToolbar({ search, setSearch }: { search?: string; setSearch?: (
           <button type="button" tabIndex={-1}>›</button>
         </div>
         <div className="address-bar">
-          <img src="/win7_icons/3.ico" alt="" aria-hidden />
+          <img src="/win7_icons/123.ico" alt="" aria-hidden />
           <span>Computer</span><b>›</b><span>Local Disk (C:)</span><b>›</b><span>Users</span><b>›</b><span>Anthony</span>
         </div>
         <input
@@ -472,14 +475,14 @@ function ExplorerSidebar() {
   return (
     <nav className="explorer-sidebar" aria-label="Folder navigation">
       <p>Favorites</p>
-      <button type="button"><img src="/win7_icons/4.ico" alt="" /> Desktop</button>
-      <button type="button"><img src="/win7_icons/100.ico" alt="" /> Downloads</button>
-      <button type="button"><img src="/win7_icons/43.ico" alt="" /> Recent Places</button>
+      <button type="button"><img src="/win7_icons/1008.ico" alt="" /> Desktop</button>
+      <button type="button"><img src="/win7_icons/184.ico" alt="" /> Downloads</button>
+      <button type="button"><img src="/win7_icons/115.ico" alt="" /> Recent Places</button>
       <p>Libraries</p>
-      <button type="button"><img src="/win7_icons/117.ico" alt="" /> Documents</button>
-      <button type="button"><img src="/win7_icons/1031.ico" alt="" /> Pictures</button>
+      <button type="button"><img src="/win7_icons/112.ico" alt="" /> Documents</button>
+      <button type="button"><img src="/win7_icons/113.ico" alt="" /> Pictures</button>
       <p>Computer</p>
-      <button type="button"><img src="/win7_icons/3.ico" alt="" /> Local Disk (C:)</button>
+      <button type="button"><img src="/win7_icons/36.ico" alt="" /> Local Disk (C:)</button>
     </nav>
   );
 }
@@ -571,10 +574,10 @@ function RecordExplorer({ heading, records, selection, onSelectionChange }: { he
 
 function SkillsControlPanel() {
   const groups = [
-    ["Languages", resume.skills.languages, "/win7_icons/1022.ico"],
-    ["Frontend", resume.skills.frontend, "/win7_icons/1031.ico"],
-    ["Backend and Cloud", resume.skills.backendCloud, "/win7_icons/1025.ico"],
-    ["Testing and Tools", resume.skills.testingTools, "/win7_icons/95.ico"]
+    ["Languages", resume.skills.languages, "/win7_icons/77.ico"],
+    ["Frontend", resume.skills.frontend, "/win7_icons/71.ico"],
+    ["Backend and Cloud", resume.skills.backendCloud, "/win7_icons/179.ico"],
+    ["Testing and Tools", resume.skills.testingTools, "/win7_icons/68.ico"]
   ] as const;
 
   return (
@@ -599,7 +602,7 @@ function EducationControlPanel() {
       <ExplorerToolbar />
       <div className="control-panel-content education-panel">
         <p className="breadcrumb">Anthony › Documents › Education</p>
-        <div className="education-title"><img src="/win7_icons/117.ico" alt="" aria-hidden /><div><h2>{resume.education.school}</h2><p>{resume.education.degree}</p></div></div>
+        <div className="education-title"><img src="/win7_icons/77.ico" alt="" aria-hidden /><div><h2>{resume.education.school}</h2><p>{resume.education.degree}</p></div></div>
         <dl className="education-facts"><div><dt>Graduation</dt><dd>{resume.education.graduation}</dd></div><div><dt>Cumulative GPA</dt><dd>{resume.education.gpa}</dd></div></dl>
         <h3>Relevant coursework</h3>
         <ul className="details-list">{resume.education.coursework.map((course) => <li key={course}>{course}</li>)}</ul>
@@ -615,7 +618,7 @@ function ResumeViewer() {
     <div className="resume-viewer">
       <div className="classic-menu"><button>File</button><button>Edit</button><button>View</button><button>Tools</button><button>Help</button></div>
       <div className="pdf-toolbar">
-        <a href="/Anthony_Chung_Resume_2026.pdf" download><img src="/win7_icons/17.ico" alt="" /> Save a Copy</a>
+        <a href="/Anthony_Chung_Resume_2026.pdf" download><img src="/win7_icons/90.ico" alt="" /> Save a Copy</a>
         <span className="toolbar-divider" />
         <button type="button">−</button><span>100%</span><button type="button">+</button>
         <span className="page-count">Page 1 / 1</span>

@@ -122,10 +122,11 @@ export function Windows7Taskbar({
               className={`task-button ${item.active ? "active" : ""}`}
               type="button"
               onClick={() => onTaskButtonClick(item.id)}
+              aria-label={item.label}
               title={item.label}
             >
               <img src={item.iconPath} alt="" aria-hidden />
-              <span>{item.label}</span>
+              <span className="task-label" aria-hidden>{item.label}</span>
             </button>
           ))}
         </div>

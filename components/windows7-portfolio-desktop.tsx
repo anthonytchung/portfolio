@@ -400,9 +400,13 @@ function ExplorerToolbar({ search, setSearch }: { search?: string; setSearch?: (
   return (
     <>
       <div className="explorer-navigation">
-        <div className="navigation-buttons" aria-hidden>
-          <button type="button" tabIndex={-1}>‹</button>
-          <button type="button" tabIndex={-1}>›</button>
+        <div className="navigation-buttons" aria-hidden="true">
+          <button className="explorer-back-button" type="button" tabIndex={-1}>
+            <span>←</span>
+          </button>
+          <button className="explorer-forward-button" type="button" tabIndex={-1} disabled>
+            <span>→</span>
+          </button>
         </div>
         <div className="address-bar">
           <img src="/win7_icons/123.ico" alt="" aria-hidden />

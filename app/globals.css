@@ -212,16 +212,76 @@ input:focus-visible {
   background: linear-gradient(#f9fcff, #eef4fa);
 }
 
-.navigation-buttons { display: flex; gap: 1px; }
+.navigation-buttons {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 3px;
+}
+
 .navigation-buttons button {
-  width: 25px;
-  height: 25px;
-  padding: 0 0 2px;
-  border: 1px solid #a9b9c8;
+  position: relative;
+  width: 29px !important;
+  min-width: 29px !important;
+  height: 29px !important;
+  min-height: 29px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  appearance: none;
+  border: 1px solid #6e7e8b !important;
+  border-radius: 50% !important;
+  outline: 0 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.86),
+    inset 0 -1px 1px rgba(0, 51, 85, 0.38),
+    0 1px 1px rgba(0, 0, 0, 0.2) !important;
+  font: 700 19px/27px "Segoe UI Symbol", "Segoe UI", sans-serif !important;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(0, 48, 81, 0.75);
+}
+
+.navigation-buttons button::before {
+  content: "";
+  position: absolute;
+  inset: 2px 3px 14px;
   border-radius: 50%;
-  background: linear-gradient(#fff, #dbe9f5);
-  color: #4078a7;
-  font: bold 24px/18px "Segoe UI";
+  background: rgba(255, 255, 255, 0.46);
+  filter: blur(0.4px);
+}
+
+.navigation-buttons button span {
+  position: relative;
+  top: -1px;
+  z-index: 1;
+  display: block;
+}
+
+.navigation-buttons .explorer-back-button,
+.navigation-buttons .explorer-back-button:hover,
+.navigation-buttons .explorer-back-button:focus,
+.navigation-buttons .explorer-back-button:active {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(210, 245, 255, 0.95) 0 14%, transparent 38%),
+    linear-gradient(#79c9f2 0%, #2b9bd4 46%, #0871b5 50%, #0b85ca 78%, #a8d9ee 100%) !important;
+  color: #fff !important;
+}
+
+.navigation-buttons .explorer-forward-button,
+.navigation-buttons .explorer-forward-button:hover,
+.navigation-buttons .explorer-forward-button:focus,
+.navigation-buttons .explorer-forward-button:active,
+.navigation-buttons .explorer-forward-button:disabled {
+  border-color: #8a969e !important;
+  background: linear-gradient(#f7fbfd 0%, #dae5ec 47%, #aebfca 50%, #c7d5de 78%, #eef4f7 100%) !important;
+  color: rgba(91, 112, 126, 0.58) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.84),
+    inset 0 -1px 1px rgba(76, 90, 100, 0.28),
+    0 1px 1px rgba(0, 0, 0, 0.16) !important;
+  opacity: 1 !important;
+  filter: none !important;
 }
 
 .address-bar {
@@ -788,7 +848,7 @@ button.volume-button {
   .window-resize-handle { display: none; }
   .portfolio-window-body { margin: 0 4px 4px !important; }
   .explorer-navigation { gap: 3px; padding: 4px; }
-  .navigation-buttons button { width: 22px; height: 23px; }
+  .navigation-buttons button { width: 25px !important; min-width: 25px !important; height: 25px !important; min-height: 25px !important; line-height: 23px !important; }
   .address-bar span:not(:last-child),
   .address-bar b { display: none; }
   .explorer-search { width: 112px; }
